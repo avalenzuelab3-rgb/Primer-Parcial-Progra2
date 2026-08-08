@@ -99,25 +99,8 @@ public class Biblioteca {
 	    return conteo;
 	}
 
-	/**
-	 * PREGUNTA PRÁCTICA 2 (20 pts): completar buscarPorTituloParcial().
-	 * <p>
-	 * Enunciado: recorrer el catálogo y devolver solo los libros cuyo título
-	 * contenga el texto buscado, sin importar mayúsculas o minúsculas.
-	 * <p>
-	 * Entrada de ejemplo: "Cien años de soledad", "El Principito", "Rayuela";
-	 * buscarPorTituloParcial("el").
-	 * Salida esperada: una lista con "El Principito" (contiene "el" al
-	 * inicio, ignorando mayúsculas/minúsculas).
-	 * <p>
-	 * Pista: usa libro.getTitulo().toLowerCase().contains(texto.toLowerCase())
-	 * dentro de un for-each, y agrega las coincidencias a una lista nueva.
-	 * <p>
-	 * Criterios de evaluación:
-	 * - No modifica la lista original (libros).
-	 * - La búsqueda ignora mayúsculas/minúsculas.
-	 * - Si no hay coincidencias, retorna una lista vacía (no null).
-	 */
+	
+	
 	public List<Libro> buscarPorTituloParcial(String texto) {
 	    List<Libro> resultado = new ArrayList<>();
 
@@ -155,10 +138,25 @@ public class Biblioteca {
 	 *   excepción.
 	 */
 	public Libro libroMasAntiguoDeCategoria(String categoria) {
-		// TODO: reemplazar esta línea por la lógica descrita arriba.
-		throw new UnsupportedOperationException("TODO: completar libroMasAntiguoDeCategoria() en Biblioteca");
-	}
+	    List<Libro> librosCategoria = new ArrayList<>();
 
+	    for (Libro libro : libros) {
+	        if (libro.getCategoria().equals(categoria)) {
+	            librosCategoria.add(libro);
+	        }
+	    }
+
+	    Libro masAntiguo = null;
+
+	    for (Libro libro : librosCategoria) {
+	        if (masAntiguo == null
+	                || libro.getAnioPublicacion() < masAntiguo.getAnioPublicacion()) {
+	            masAntiguo = libro;
+	        }
+	    }
+
+	    return masAntiguo;
+	}
 	/**
 	 * RETO OPCIONAL (10 pts extra): completar prestarPrimerDisponibleDeCategoria().
 	 * <p>
